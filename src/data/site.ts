@@ -39,6 +39,11 @@ export interface Servicio {
   items?: string[];
   destacado?: boolean;
   orden: number;
+  seo?: {                 // desde Yoast SEO (solo lo que el cliente personalizó)
+    titulo?: string;
+    descripcion?: string;
+    imagen?: string;
+  };
 }
 
 export interface Somos {

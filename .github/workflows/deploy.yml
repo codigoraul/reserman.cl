@@ -9,6 +9,12 @@ on:
   repository_dispatch:
     types: [wp-update]
 
+# Si el cliente guarda varias veces seguidas, no corren despliegues en paralelo:
+# queda uno en curso y uno en espera (el más reciente), así siempre se publica la última versión.
+concurrency:
+  group: deploy-ftp
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -45,6 +51,5 @@ jobs:
           set ftp:passive-mode true;
           set mirror:parallel-directories false;
           open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" \"$FTP_SERVER\";
-          mkdir -p -f prueba;
-          mirror -R --parallel=1 --verbose dist/ prueba/;
+          mirror -R --parallel=1 --verbose --exclude-glob admin/ --exclude-glob prueba/ dist/ ./;
           "

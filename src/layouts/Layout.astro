@@ -10,12 +10,14 @@ interface Props {
   title: string;
   description: string;
   ogImage?: string;
+  /** true = usar `title` tal cual (título SEO personalizado en Yoast), sin agregar la marca */
+  exactTitle?: boolean;
 }
-const { title, description, ogImage = '/logo-reserman.png' } = Astro.props;
+const { title, description, ogImage = '/logo-reserman.png', exactTitle = false } = Astro.props;
 
 const [contacto, servicios] = await Promise.all([getContacto(), getServicios()]);
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://reserman.cl').href;
-const fullTitle = title.includes('Reserman') ? title : `${title} | Reserman – ${contacto.tagline}`;
+const fullTitle = exactTitle || title.includes('Reserman') ? title : `${title} | Reserman – ${contacto.tagline}`;
 
 const orgSchema = {
   '@context': 'https://schema.org',

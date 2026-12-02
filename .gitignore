@@ -5,3 +5,7 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+_verify-build.tgz
+*.tgz
+wordpress/*.png

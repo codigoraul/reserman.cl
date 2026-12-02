@@ -21,7 +21,12 @@ const antes = corte >= 0 ? s.contenido.slice(0, corte + 4) : '';
 const despues = corte >= 0 ? s.contenido.slice(corte + 4) : s.contenido;
 ---
 
-<Layout title={s.titulo} description={s.resumen}>
+<Layout
+  title={s.seo?.titulo ?? s.titulo}
+  exactTitle={!!s.seo?.titulo}
+  description={s.seo?.descripcion ?? s.resumen}
+  ogImage={s.seo?.imagen ?? s.imagen}
+>
   <PageHeader
     eyebrow={s.pregunta ?? 'Soluciones'}
     titulo={s.claim ?? s.titulo}

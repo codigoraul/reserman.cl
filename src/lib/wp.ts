@@ -2,7 +2,7 @@
  * Capa de datos WordPress headless con fallback a datos fijos.
  *
  * Fuente WP esperada (a configurar cuando haya acceso a reserman.cl/admin):
- *   - Servicios:   CPT `servicio` con ACF (resumen, icono, pregunta, claim, items, orden)
+ *   - Servicios:   CPT `servicio` con ACF (resumen, icono, pregunta, claim, items, orden, seo de Yoast)
  *                  GET {WP_URL}/wp-json/wp/v2/servicio?per_page=50&_fields=slug,title,content,acf,menu_order
  *   - Contacto:    ACF Options Page expuesta en
  *                  GET {WP_URL}/wp-json/acf/v3/options/options   (plugin ACF to REST API)
@@ -96,6 +96,7 @@ interface WpServicio {
     items?: { item: string }[] | string[];
     destacado?: boolean;
     orden?: number;
+    seo?: { titulo?: string | null; descripcion?: string | null; imagen?: string | null };
   };
 }
 
@@ -126,6 +127,11 @@ export async function getServicios(): Promise<Servicio[]> {
         destacado: a.destacado ?? false,
         contenido: p.content.rendered,
         orden: a.orden ?? p.menu_order ?? i + 1,
+        seo: {
+          titulo: a.seo?.titulo || undefined,
+          descripcion: a.seo?.descripcion || undefined,
+          imagen: a.seo?.imagen || imagen,
+        },
       };
     })
     .sort((a, b) => a.orden - b.orden);
