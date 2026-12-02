@@ -85,7 +85,12 @@ interface WpServicio {
   title: { rendered: string };
   content: { rendered: string };
   excerpt?: { rendered: string };
-  _embedded?: { 'wp:featuredmedia'?: { source_url?: string }[] };
+  _embedded?: {
+    'wp:featuredmedia'?: {
+      source_url?: string;
+      media_details?: { sizes?: Record<string, { source_url?: string }> };
+    }[];
+  };
   acf?: {
     imagen?: string | { url?: string };
     resumen?: string;
@@ -113,7 +118,9 @@ export async function getServicios(): Promise<Servicio[]> {
         ? a.items.map((it: any) => (typeof it === 'string' ? it : it.item)).filter(Boolean)
         : undefined;
       const imagenAcf = typeof a.imagen === 'string' ? a.imagen : a.imagen?.url;
-      const imagen = imagenAcf ?? p._embedded?.['wp:featuredmedia']?.[0]?.source_url;
+      // Si el cliente sube una foto grande, se usa el tamaño "large" de WordPress (1024 px) y no el original
+      const media = p._embedded?.['wp:featuredmedia']?.[0];
+      const imagen = imagenAcf ?? media?.media_details?.sizes?.large?.source_url ?? media?.source_url;
       return {
         slug: p.slug,
         imagen,

@@ -3,8 +3,10 @@ import Icon from './Icon.astro';
 import type { Servicio } from '../data/site';
 interface Props {
   servicio: Servicio;
+  /** true para las tarjetas visibles al cargar la página */
+  eager?: boolean;
 }
-const { servicio: s } = Astro.props;
+const { servicio: s, eager = false } = Astro.props;
 ---
 
 <a
@@ -20,7 +22,7 @@ const { servicio: s } = Astro.props;
           alt={s.titulo}
           width="900"
           height="700"
-          loading="lazy"
+          loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
